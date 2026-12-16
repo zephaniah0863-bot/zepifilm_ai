@@ -1,0 +1,210 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private authenticated user account, preferences, and studio quota metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "email": { "type": "string", "description": "Verified account email" },
+        "photoUrl": { "type": "string", "description": "Optional profile photo URL" },
+        "preferredLanguage": { "type": "string", "description": "Preferred studio language" },
+        "lowBandwidthMode": { "type": "boolean", "description": "Low-bandwidth optimization toggle" },
+        "autoSaveEnabled": { "type": "boolean", "description": "Automatic project saving toggle" },
+        "subscriptionTier": { "type": "string", "enum": ["FREE", "PRO", "STUDIO"] },
+        "creditsBalance": { "type": "integer", "description": "Available AI generation credits" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "email", "preferredLanguage", "lowBandwidthMode", "autoSaveEnabled", "subscriptionTier", "creditsBalance", "createdAt", "updatedAt"]
+    },
+    "MovieProject": {
+      "title": "MovieProject",
+      "description": "User-authored AI film/video production project with screenplay, scenes, and editor configuration.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "prompt": { "type": "string" },
+        "format": { "type": "string" },
+        "genre": { "type": "string" },
+        "targetDurationMinutes": { "type": "integer" },
+        "language": { "type": "string" },
+        "aspectRatio": { "type": "string", "enum": ["LANDSCAPE_16_9", "VERTICAL_9_16", "SQUARE_1_1"] },
+        "resolution": { "type": "string", "enum": ["480p", "720p", "1080p"] },
+        "generationStatus": { "type": "string", "enum": ["DRAFT", "SCRIPTING", "STORYBOARDING", "READY", "INTERRUPTED"] },
+        "directorNotes": { "type": "string" },
+        "screenplaySummary": { "type": "string" },
+        "musicStyle": { "type": "string" },
+        "colorPalette": { "type": "string" },
+        "creditsText": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PRIVATE", "UNLISTED", "PUBLIC"] },
+        "licenseType": { "type": "string", "enum": ["ALL_RIGHTS_RESERVED", "CC_BY", "COMMERCIAL_LICENSE"] },
+        "consentConfirmed": { "type": "boolean" },
+        "bgMusicVolume": { "type": "number" },
+        "sfxVolume": { "type": "number" },
+        "voiceoverVolume": { "type": "number" },
+        "scenes": { "type": "array" },
+        "castCharacterIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "format", "targetDurationMinutes", "language", "aspectRatio", "resolution", "generationStatus", "visibility", "licenseType", "consentConfirmed", "scenes", "createdAt", "updatedAt"]
+    },
+    "AiCharacter": {
+      "title": "AiCharacter",
+      "description": "Original fictional AI character and actor voice profile with mandatory originality attestation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "ageGroup": { "type": "string" },
+        "facialAppearance": { "type": "string" },
+        "clothingStyle": { "type": "string" },
+        "personality": { "type": "string" },
+        "voiceStyle": { "type": "string" },
+        "voiceGender": { "type": "string", "enum": ["FEMALE", "MALE", "NEUTRAL"] },
+        "language": { "type": "string" },
+        "pitch": { "type": "number" },
+        "speechRate": { "type": "number" },
+        "description": { "type": "string" },
+        "localPortraitPath": { "type": "string" },
+        "originalLikenessConfirmed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "ageGroup", "voiceStyle", "voiceGender", "language", "originalLikenessConfirmed", "createdAt", "updatedAt"]
+    },
+    "PublishedMovie": {
+      "title": "PublishedMovie",
+      "description": "Community & marketplace published movie or licensed template listing without creator PII.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "sourceProjectId": { "type": "string" },
+        "title": { "type": "string" },
+        "logline": { "type": "string" },
+        "format": { "type": "string" },
+        "genre": { "type": "string" },
+        "language": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "aspectRatio": { "type": "string" },
+        "resolution": { "type": "string" },
+        "licenseType": { "type": "string" },
+        "marketplaceTemplate": { "type": "boolean" },
+        "templatePriceUsd": { "type": "number" },
+        "consentConfirmed": { "type": "boolean" },
+        "moderationStatus": { "type": "string", "enum": ["APPROVED", "FLAGGED", "REMOVED"] },
+        "ratingSum": { "type": "number" },
+        "ratingCount": { "type": "integer" },
+        "commentCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "title", "format", "language", "durationMinutes", "licenseType", "marketplaceTemplate", "templatePriceUsd", "consentConfirmed", "moderationStatus", "ratingSum", "ratingCount", "commentCount", "createdAt", "updatedAt"]
+    },
+    "MovieComment": {
+      "title": "MovieComment",
+      "description": "Community rating and comment on a published movie.",
+      "type": "object",
+      "properties": {
+        "movieId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "text": { "type": "string" },
+        "rating": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["movieId", "authorId", "authorName", "text", "rating", "createdAt"]
+    },
+    "CreatorProfile": {
+      "title": "CreatorProfile",
+      "description": "Public creator showcase profile (non-PII).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "bio": { "type": "string" },
+        "specialty": { "type": "string" },
+        "followersCount": { "type": "integer" },
+        "publishedCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "followersCount", "publishedCount", "createdAt", "updatedAt"]
+    },
+    "ContentReport": {
+      "title": "ContentReport",
+      "description": "Moderation report and appeals record.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["MOVIE", "COMMENT", "USER"] },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "UNDER_REVIEW", "RESOLVED", "APPEALED"] },
+        "appealNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetId", "targetType", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Admin-managed billing, subscription, credit grant, and refund audit log.",
+      "type": "object",
+      "properties": {
+        "targetUserId": { "type": "string" },
+        "recordType": { "type": "string", "enum": ["SUBSCRIPTION", "CREDIT_ADJUSTMENT", "PAYMENT", "REFUND", "SECURITY_ALERT"] },
+        "summary": { "type": "string" },
+        "amountUsd": { "type": "number" },
+        "creditsDelta": { "type": "integer" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetUserId", "recordType", "summary", "amountUsd", "creditsDelta", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Owner-isolated user account and preferences."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/MovieProject" },
+      "description": "Owner-isolated movie and video projects."
+    },
+    "/users/{userId}/characters/{characterId}": {
+      "schema": { "$ref": "#/entities/AiCharacter" },
+      "description": "Owner-isolated original AI characters."
+    },
+    "/users/{userId}/following/{targetCreatorId}": {
+      "schema": { "$ref": "#/entities/CreatorProfile" },
+      "description": "Creators followed by the user."
+    },
+    "/published_movies/{movieId}": {
+      "schema": { "$ref": "#/entities/PublishedMovie" },
+      "description": "Public community showcase and licensed template marketplace."
+    },
+    "/published_movies/{movieId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/MovieComment" },
+      "description": "Comments and ratings on published movies."
+    },
+    "/creator_profiles/{creatorId}": {
+      "schema": { "$ref": "#/entities/CreatorProfile" },
+      "description": "Public creator profiles."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ContentReport" },
+      "description": "Content moderation reports and appeals."
+    },
+    "/admin_records/{recordId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Administrator-only billing, credit, refund, and security audit logs."
+    }
+  }
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-zepifilm-6a0f6fce-1b22-41d3-81e9-ea0e7945caa9</string>
+    <string name="recaptcha_site_key" translatable="false">6LecGUkuAAAAAMZu_GOQCuSFaklYiTUOwBC3U5Mu</string>
+</resources>

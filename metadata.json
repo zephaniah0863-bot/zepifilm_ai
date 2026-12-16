@@ -1,0 +1,6 @@
+{
+  "name": "ZepiFilm AI",
+  "description": "AI filmmaking and video production studio for creating movies, screenplays, AI characters, storyboards, and video edits powered by Gemini and Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
